@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>脑洞侦探团</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell" aria-live="polite">
+      <section id="start-screen" class="screen active">
+        <div class="skyline" aria-hidden="true">
+          <svg viewBox="0 0 390 190" role="img">
+            <defs>
+              <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#67e2f0" />
+                <stop offset="0.52" stop-color="#ffe678" />
+                <stop offset="1" stop-color="#ff9eba" />
+              </linearGradient>
+            </defs>
+            <rect width="390" height="190" rx="28" fill="url(#sky)" />
+            <circle cx="318" cy="54" r="26" fill="#fff5b8" />
+            <path d="M0 139 C54 97 109 123 154 88 C205 49 262 80 390 26 L390 190 L0 190 Z" fill="#5fc96f" opacity=".92" />
+            <path d="M0 154 C68 129 99 156 158 122 C221 86 286 117 390 70 L390 190 L0 190 Z" fill="#00a8b8" />
+            <rect x="38" y="100" width="64" height="70" rx="10" fill="#fff8f3" />
+            <rect x="55" y="118" width="16" height="18" rx="3" fill="#7b61ff" />
+            <rect x="78" y="118" width="16" height="18" rx="3" fill="#ff657d" />
+            <path d="M34 101 L70 72 L106 101 Z" fill="#ffc247" />
+            <path d="M250 123 l23 -58 l23 58 Z" fill="#fff8f3" />
+            <rect x="267" y="122" width="12" height="49" fill="#fff8f3" />
+            <path d="M276 66 C301 75 304 95 285 103 C271 109 251 102 247 87 C243 72 258 60 276 66 Z" fill="#ff657d" />
+          </svg>
+        </div>
+        <div class="title-block">
+          <p class="eyebrow">8-12岁思辨闯关</p>
+          <h1>脑洞侦探团</h1>
+          <p>读题、判断、找证据。100 个小关卡，练习公平、推理、同理心和反常识思考。</p>
+        </div>
+        <button id="start-btn" class="primary-btn">开始闯关</button>
+        <button id="continue-btn" class="ghost-btn hidden">继续上次进度</button>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <header class="topbar">
+          <button id="home-btn" class="icon-btn" aria-label="返回首页">
+            <span>⌂</span>
+          </button>
+          <div>
+            <p id="level-kicker">第 1 关</p>
+            <h2 id="level-title">题目标题</h2>
+          </div>
+          <div class="score-pill"><span id="score">0</span>★</div>
+        </header>
+
+        <div class="progress-wrap" aria-label="关卡进度">
+          <div id="progress-bar"></div>
+        </div>
+
+        <article class="question-card">
+          <div class="badge-row">
+            <span id="topic-badge">观察</span>
+            <span id="difficulty-badge">入门</span>
+          </div>
+          <p id="story"></p>
+        </article>
+
+        <div id="answers" class="answers"></div>
+
+        <aside id="feedback" class="feedback hidden">
+          <strong id="feedback-title"></strong>
+          <p id="feedback-text"></p>
+        </aside>
+
+        <footer class="game-actions">
+          <button id="prev-btn" class="secondary-btn">上一关</button>
+          <button id="next-btn" class="primary-btn" disabled>下一关</button>
+        </footer>
+      </section>
+
+      <section id="finish-screen" class="screen">
+        <div class="finish-medal" aria-hidden="true">★</div>
+        <p class="eyebrow">全部通关</p>
+        <h1>思辨小队毕业啦</h1>
+        <p id="finish-copy"></p>
+        <div class="finish-stats">
+          <div><strong id="final-score">0</strong><span>星星</span></div>
+          <div><strong id="total-levels">100</strong><span>关卡</span></div>
+        </div>
+        <button id="restart-btn" class="primary-btn">重新挑战</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
